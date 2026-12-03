@@ -194,7 +194,7 @@ nav a:hover {
     display: grid;
     place-items: center;
     font-size: 112px;
-    filter: drop-shadow(0 20px 30px #06102b88);
+    filter: drop-shadow(0 20px 30px #7592e288);
 
     background: linear-gradient(
         145deg,
