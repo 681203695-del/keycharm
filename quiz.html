@@ -2,197 +2,337 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="แบบทดสอบความรู้เรื่องข่าวปลอม">
-<title>แบบทดสอบหลังเรียน | รู้ทันข่าวปลอม</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="แบบทดสอบหลังเรียนเรื่องการรู้เท่าทันข่าวปลอม">
+    <title>แบบทดสอบหลังเรียน | รู้ทันข่าวปลอม</title>
+    <link rel="stylesheet" href="style.css">
 
-<script>
-if (localStorage.getItem("pretestPassed") !== "true") {
-    window.location.replace("pretest.html");
-}
-</script>
+    <script>
+        // ตรวจสอบว่าทำแบบทดสอบก่อนเรียนแล้วหรือยัง
+        if (localStorage.getItem("pretestPassed") !== "true") {
+            window.location.replace("pretest.html");
+        }
+    </script>
+
+    <style>
+        .test-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(21, 43, 91, 0.08);
+        }
+
+        .test-container h1 {
+            color: #183b70;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            margin: 22px 0;
+            padding: 20px;
+            background: #f4f7fc;
+            border-radius: 12px;
+        }
+
+        .question p {
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .question label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .question input {
+            margin-right: 8px;
+        }
+
+        .submit-btn, .reset-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #2457d6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .submit-btn:hover, .reset-btn:hover {
+            background: #183b70;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: #eaf2ff;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #score {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        #comparison {
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .test-container {
+                margin: 20px 10px;
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-<div class="container nav-wrap">
-<a class="brand" href="index.html">
-<span class="brand-mark">✓</span>
-<span>รู้ทันข่าวปลอม</span>
-</a>
-<button class="menu-toggle" aria-label="เปิดเมนู" onclick="toggleMenu()">☰</button>
-<nav id="mainNav">
-<a href="index.html">หน้าแรก</a>
-<a href="digital-law.html">กฎหมายดิจิทัล</a>
-<a href="digital-ethics.html">จริยธรรม</a>
-<a href="digital-security.html">ความปลอดภัย</a>
-<a href="case-study.html">กรณีศึกษา</a>
-<a class="active" href="quiz.html">แบบทดสอบ</a>
-<a href="references.html">อ้างอิง</a>
-</nav>
-</div>
+    <div class="container">
+        <nav>
+            <a href="index.html">รู้ทันข่าวปลอม</a>
+            <a href="index.html">หน้าแรก</a>
+        </nav>
+    </div>
 </header>
 
-<main>
-<div class="container">
+<main class="container">
+    <section class="test-container">
+        <h1>แบบทดสอบหลังเรียน</h1>
+        <p>ทดสอบความรู้หลังจากเรียนเนื้อหาเรื่องการรู้เท่าทันข่าวปลอม จำนวน 10 ข้อ</p>
+        <p>กรุณาเลือกคำตอบที่ถูกต้องที่สุด โดยข้อ 7 สามารถเลือกได้มากกว่า 1 ข้อ</p>
 
-<div class="breadcrumb">หน้าแรก / แบบทดสอบหลังเรียน</div>
+        <form id="quizForm">
+            <div id="questions"></div>
 
-<div class="page-heading">
-<span class="eyebrow">POST-TEST</span>
-<h1>แบบทดสอบรู้ทันข่าวปลอม</h1>
-<p>มีทั้งหมด 6 ข้อ ครอบคลุมกฎหมาย จริยธรรม ความปลอดภัย และกรณีศึกษาจำลอง เลือกคำตอบที่ถูกต้องที่สุด</p>
-</div>
+            <button type="submit" class="submit-btn">
+                ส่งคำตอบ
+            </button>
+        </form>
 
-<form id="quizForm">
+        <div id="result">
+            <h2>ผลแบบทดสอบหลังเรียน</h2>
+            <p id="score"></p>
+            <div id="comparison"></div>
 
-<div class="quiz-question" data-answer="b" data-explain="มาตรา 14(1) มุ่งถึงการนำเข้าข้อมูลเท็จโดยทุจริตหรือหลอกลวงและมีลักษณะน่าจะเกิดความเสียหายแก่ประชาชน โดยต้องพิจารณาองค์ประกอบตามกฎหมาย">
-<h3>ข้อ 1. ข้อใดสอดคล้องกับมาตรา 14(1) แห่ง พ.ร.บ.คอมพิวเตอร์ฯ</h3>
-<label class="option"><input type="radio" name="q1" value="a"> การแสดงความคิดเห็นโดยสุจริตทุกประเภท</label>
-<label class="option"><input type="radio" name="q1" value="b"> การนำเข้าข้อมูลเท็จโดยทุจริตหรือหลอกลวง ซึ่งน่าจะเกิดความเสียหายแก่ประชาชน</label>
-<label class="option"><input type="radio" name="q1" value="c"> การส่งข้อความทักทายเพื่อน</label>
-<div class="explanation"></div>
-</div>
-
-<div class="quiz-question" data-answer="c" data-explain="ควรตรวจสอบแหล่งที่มา วันที่ และเปรียบเทียบกับหน่วยงานต้นเรื่องหรือแหล่งข่าวที่น่าเชื่อถือก่อนแชร์">
-<h3>ข้อ 2. เมื่อพบข่าวด่วนที่ยังไม่ทราบแหล่งที่มา ควรทำอย่างไร</h3>
-<label class="option"><input type="radio" name="q2" value="a"> แชร์ต่อทันทีเพื่อให้คนอื่นระวัง</label>
-<label class="option"><input type="radio" name="q2" value="b"> เติมข้อความให้ดูน่าเชื่อถือขึ้น</label>
-<label class="option"><input type="radio" name="q2" value="c"> ตรวจสอบข้อเท็จจริงจากแหล่งที่เชื่อถือได้ก่อน</label>
-<div class="explanation"></div>
-</div>
-
-<div class="quiz-question" data-answer="a" data-explain="การเปิดใช้งาน 2FA เพิ่มชั้นการยืนยันตัวตน แม้รหัสผ่านรั่วไหลก็ยังช่วยลดความเสี่ยงการเข้าถึงบัญชีโดยไม่ได้รับอนุญาต">
-<h3>ข้อ 3. วิธีใดช่วยลดความเสี่ยงบัญชีถูกสวมรอยได้ดีที่สุด</h3>
-<label class="option"><input type="radio" name="q3" value="a"> เปิดใช้งานการยืนยันตัวตนสองชั้น (2FA)</label>
-<label class="option"><input type="radio" name="q3" value="b"> ใช้รหัสผ่านเดียวกันทุกเว็บไซต์</label>
-<label class="option"><input type="radio" name="q3" value="c"> บอกรหัส OTP ให้คนที่อ้างว่าเป็นเจ้าหน้าที่</label>
-<div class="explanation"></div>
-</div>
-
-<div class="quiz-question" data-answer="b" data-explain="การแชร์โดยไม่ตรวจสอบอาจทำให้บุคคลหรือองค์กรเสียหายและทำให้สังคมตื่นตระหนก ผู้ใช้สื่อควรคำนึงถึงผลกระทบต่อผู้อื่น">
-<h3>ข้อ 4. ข้อใดเป็นการใช้สื่อดิจิทัลอย่างมีจริยธรรม</h3>
-<label class="option"><input type="radio" name="q4" value="a"> แชร์ข่าวที่ทำให้โกรธทันที</label>
-<label class="option"><input type="radio" name="q4" value="b"> ตรวจสอบข้อมูลและคำนึงถึงผลกระทบก่อนเผยแพร่</label>
-<label class="option"><input type="radio" name="q4" value="c"> ใช้พาดหัวเกินจริงเพื่อเพิ่มยอดเข้าชม</label>
-<div class="explanation"></div>
-</div>
-
-<div class="quiz-question" data-answer="c" data-explain="ลิงก์ที่ไม่ทราบแหล่งที่มาและขอข้อมูลส่วนตัวหรือข้อมูลธนาคารเป็นสัญญาณเสี่ยง ควรตรวจสอบประกาศจากเว็บไซต์ทางการโดยพิมพ์ URL เอง">
-<h3>ข้อ 5. ข้อความในแชตแจ้งว่า “รับเงินเยียวยา กดลิงก์และกรอกข้อมูลบัญชีภายในคืนนี้” ควรทำอย่างไร</h3>
-<label class="option"><input type="radio" name="q5" value="a"> กดลิงก์ก่อนเพื่อไม่ให้พลาดสิทธิ์</label>
-<label class="option"><input type="radio" name="q5" value="b"> ส่งต่อให้ทุกกลุ่มเพื่อเตือนภัย</label>
-<label class="option"><input type="radio" name="q5" value="c"> ไม่กดลิงก์ ตรวจสอบกับหน่วยงานรัฐจากช่องทางทางการ</label>
-<div class="explanation"></div>
-</div>
-
-<div class="quiz-question" data-answer="a" data-explain="ควรหยุดการติดต่อ เปลี่ยนรหัสผ่านจากช่องทางทางการ เก็บหลักฐาน และรีบติดต่อธนาคารหากมีข้อมูลหรือธุรกรรมทางการเงินเกี่ยวข้อง">
-<h3>ข้อ 6. หากเผลอกดลิงก์และกรอกรหัสผ่านไปแล้ว ควรทำอย่างไรเป็นอันดับต้น ๆ</h3>
-<label class="option"><input type="radio" name="q6" value="a"> เปลี่ยนรหัสผ่านผ่านช่องทางทางการและป้องกันบัญชีทันที</label>
-<label class="option"><input type="radio" name="q6" value="b"> ส่งรหัสผ่านให้เพื่อนช่วยตรวจสอบ</label>
-<label class="option"><input type="radio" name="q6" value="c"> ลบแชตแล้วไม่ต้องทำอะไร</label>
-<div class="explanation"></div>
-</div>
-
-<button class="btn btn-blue" type="submit">ตรวจคำตอบและดูคะแนน</button>
-<button class="btn btn-light" type="reset" id="resetQuiz">เริ่มทำใหม่</button>
-
-</form>
-
-<div class="result" id="quizResult" aria-live="polite"></div>
-
-</div>
+            <a href="index.html" class="reset-btn">
+                กลับสู่หน้าแรก
+            </a>
+        </div>
+    </section>
 </main>
 
-<footer>
-<div class="container foot">
-<div>
-<strong>รู้ทันข่าวปลอม | Fake News Awareness</strong>
-<p>หยุดคิด ตรวจสอบ ก่อนเชื่อและแชร์</p>
-</div>
-<div>
-<p>สื่อเพื่อการเรียนรู้ด้านกฎหมาย จริยธรรม และความปลอดภัยดิจิทัล</p>
-<p>© 2026 โครงการรู้ทันข่าวปลอม</p>
-</div>
-</div>
-</footer>
-
-<script src="script.js"></script>
-
 <script>
+const questions = [
+    {
+        text: "เมื่อพบข่าวที่มีเนื้อหาน่าตกใจบน Facebook สิ่งแรกที่ควรทำคืออะไร?",
+        options: [
+            "ก. รีบแชร์ให้คนอื่นทราบ",
+            "ข. ตรวจสอบแหล่งที่มาของข่าว",
+            "ค. เชื่อเพราะมีคนแชร์จำนวนมาก",
+            "ง. อ่านเฉพาะพาดหัวข่าว"
+        ],
+        answer: "ข"
+    },
+    {
+        text: "ข้อใดเป็นลักษณะที่อาจบ่งบอกว่าข่าวนั้นเป็นข่าวปลอม?",
+        options: [
+            "ก. มีแหล่งอ้างอิงชัดเจน",
+            "ข. มีข้อมูลจากหน่วยงานที่เกี่ยวข้อง",
+            "ค. พาดหัวเกินจริงและไม่มีแหล่งที่มา",
+            "ง. มีวันที่เผยแพร่และผู้เขียน"
+        ],
+        answer: "ค"
+    },
+    {
+        text: "หากต้องการตรวจสอบว่าภาพที่ปรากฏในข่าวเป็นภาพเก่าหรือไม่ ควรทำอย่างไร?",
+        options: [
+            "ก. ค้นหาภาพย้อนกลับ (Reverse Image Search)",
+            "ข. ดูจำนวนยอดไลก์ของภาพ",
+            "ค. เชื่อคำบรรยายใต้ภาพ",
+            "ง. แชร์ภาพให้เพื่อนช่วยดู"
+        ],
+        answer: "ก"
+    },
+    {
+        text: "ข้อใดเป็นวิธีตรวจสอบความน่าเชื่อถือของเว็บไซต์ข่าว?",
+        options: [
+            "ก. ดูว่าเว็บไซต์มีสีสันสวยงามหรือไม่",
+            "ข. ดูจำนวนโฆษณาบนเว็บไซต์",
+            "ค. ตรวจสอบผู้เขียนและแหล่งอ้างอิง",
+            "ง. ดูว่ามีคนเข้าเว็บไซต์มากหรือไม่"
+        ],
+        answer: "ค"
+    },
+    {
+        text: "ข่าวที่มีคนกดแชร์เป็นจำนวนมาก ย่อมเป็นข่าวจริงเสมอ",
+        options: [
+            "ก. ถูก",
+            "ข. ผิด"
+        ],
+        answer: "ข"
+    },
+    {
+        text: "หากพบข่าวที่ไม่แน่ใจว่าจริงหรือปลอม ควรปฏิบัติอย่างไร?",
+        options: [
+            "ก. แชร์ไปก่อนแล้วค่อยตรวจสอบ",
+            "ข. หยุดแชร์และตรวจสอบจากหลายแหล่ง",
+            "ค. เชื่อคนที่ส่งข่าวมาให้",
+            "ง. เชื่อเฉพาะข้อความที่มีรูปภาพ"
+        ],
+        answer: "ข"
+    },
+    {
+        text: "ข้อใดเป็นวิธีที่ช่วยตรวจสอบข่าวก่อนนำไปแชร์? (เลือกได้มากกว่า 1 ข้อ)",
+        options: [
+            "ก. ตรวจสอบวันที่เผยแพร่ข่าว",
+            "ข. เปรียบเทียบข้อมูลจากหลายแหล่งข่าว",
+            "ค. เชื่อข่าวที่มีพาดหัวน่าตื่นเต้น",
+            "ง. ตรวจสอบแหล่งที่มาและหลักฐาน"
+        ],
+        answer: ["ก", "ข", "ง"],
+        multiple: true
+    },
+    {
+        text: "การนำภาพเก่ามาประกอบข่าวเหตุการณ์ใหม่โดยไม่บอกบริบทเดิม อาจทำให้ผู้อ่านเข้าใจผิดได้",
+        options: [
+            "ก. ถูก",
+            "ข. ผิด"
+        ],
+        answer: "ก"
+    },
+    {
+        text: "หากต้องการตรวจสอบข่าวเกี่ยวกับประกาศจากหน่วยงานราชการ ควรตรวจสอบจากที่ใดเป็นอันดับแรก?",
+        options: [
+            "ก. โพสต์ที่มีคนแชร์ต่อจำนวนมาก",
+            "ข. ความคิดเห็นของผู้ใช้งานทั่วไป",
+            "ค. เว็บไซต์หรือช่องทางทางการของหน่วยงาน",
+            "ง. ข้อความที่ส่งต่อในกลุ่มแชต"
+        ],
+        answer: "ค"
+    },
+    {
+        text: "การรู้เท่าทันข่าวปลอมมีประโยชน์อย่างไรต่อการใช้สื่อดิจิทัล?",
+        options: [
+            "ก. ทำให้สามารถแชร์ข่าวได้รวดเร็วยิ่งขึ้น",
+            "ข. ช่วยให้แยกแยะข้อมูลจริงและข้อมูลเท็จได้",
+            "ค. ทำให้เชื่อข้อมูลบนอินเทอร์เน็ตได้ทั้งหมด",
+            "ง. ทำให้ไม่ต้องตรวจสอบข่าวอีกต่อไป"
+        ],
+        answer: "ข"
+    }
+];
+
+const questionsContainer = document.getElementById("questions");
+
+questions.forEach((question, index) => {
+    const questionDiv = document.createElement("div");
+    questionDiv.className = "question";
+
+    let html = `<p>${index + 1}. ${question.text}</p>`;
+
+    question.options.forEach((option, optionIndex) => {
+        const letter = ["ก", "ข", "ค", "ง"][optionIndex];
+        const type = question.multiple ? "checkbox" : "radio";
+
+        html += `
+            <label>
+                <input type="${type}" name="q${index + 1}" value="${letter}">
+                ${option}
+            </label>
+        `;
+    });
+
+    questionDiv.innerHTML = html;
+    questionsContainer.appendChild(questionDiv);
+});
+
 document.getElementById("quizForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const questions = document.querySelectorAll(".quiz-question");
     let score = 0;
+    let unanswered = [];
 
-    for (const question of questions) {
-        const selected = question.querySelector("input:checked");
+    questions.forEach((question, index) => {
+        const name = "q" + (index + 1);
+        const selected = document.querySelectorAll(
+            'input[name="' + name + '"]:checked'
+        );
 
-        if (!selected) {
-            alert("กรุณาตอบคำถามให้ครบทั้ง 6 ข้อค่ะ");
-            return;
+        if (selected.length === 0) {
+            unanswered.push(index + 1);
         }
 
-        const explanation = question.querySelector(".explanation");
+        if (question.multiple) {
+            const selectedAnswers = Array.from(selected)
+                .map(input => input.value)
+                .sort();
 
-        if (selected.value === question.dataset.answer) {
+            const correctAnswers = [...question.answer].sort();
+
+            if (
+                selectedAnswers.length === correctAnswers.length &&
+                selectedAnswers.every((value, i) => value === correctAnswers[i])
+            ) {
+                score++;
+            }
+        } else if (selected.length === 1 && selected[0].value === question.answer) {
             score++;
-            explanation.textContent = "✓ ถูกต้อง! " + question.dataset.explain;
-        } else {
-            explanation.textContent = "✗ ยังไม่ถูกต้อง " + question.dataset.explain;
         }
-
-        explanation.classList.add("show");
-    }
-
-    localStorage.setItem("posttestScore", score);
-
-    const beforeScore = Number(localStorage.getItem("pretestScore"));
-    const beforePercent = (beforeScore / 5) * 100;
-    const afterPercent = (score / 6) * 100;
-    const difference = afterPercent - beforePercent;
-
-    let message = "";
-
-    if (difference > 0) {
-        message = "คะแนนเพิ่มขึ้น แสดงว่าผู้เรียนมีความเข้าใจมากขึ้น";
-    } else if (difference < 0) {
-        message = "คะแนนลดลง ควรทบทวนเนื้อหาเพิ่มเติม";
-    } else {
-        message = "คะแนนเท่าเดิม";
-    }
-
-    const result = document.getElementById("quizResult");
-
-    result.innerHTML = `
-        <h2>ผลการทดสอบหลังเรียน</h2>
-        <p>คะแนนก่อนเรียน: ${beforeScore} / 5 คะแนน</p>
-        <p>คะแนนหลังเรียน: ${score} / 6 คะแนน</p>
-        <hr>
-        <h3>เปรียบเทียบคะแนนเป็นเปอร์เซ็นต์</h3>
-        <p>ก่อนเรียน: ${beforePercent.toFixed(2)}%</p>
-        <p>หลังเรียน: ${afterPercent.toFixed(2)}%</p>
-        <p>ผลต่าง: ${difference > 0 ? "+" : ""}${difference.toFixed(2)}%</p>
-        <h3>${message}</h3>
-    `;
-
-    result.classList.add("show");
-    result.scrollIntoView({ behavior: "smooth" });
-});
-
-document.getElementById("resetQuiz").addEventListener("click", function() {
-    document.querySelectorAll(".explanation").forEach(function(item) {
-        item.textContent = "";
-        item.classList.remove("show");
     });
 
-    const result = document.getElementById("quizResult");
-    result.innerHTML = "";
-    result.classList.remove("show");
+    if (unanswered.length > 0) {
+        alert("กรุณาตอบคำถามให้ครบทุกข้อ");
+        return;
+    }
+
+    // บันทึกคะแนนหลังเรียน
+    localStorage.setItem("posttestScore", score);
+
+    // คำนวณคะแนนเป็นเปอร์เซ็นต์
+    const pretestScore = Number(localStorage.getItem("pretestScore") || 0);
+    const pretestPercent = (pretestScore / 10) * 100;
+    const posttestPercent = (score / 10) * 100;
+    const difference = posttestPercent - pretestPercent;
+
+    document.getElementById("score").textContent =
+        "คะแนนของคุณ " + score + " / 10 คะแนน";
+
+    let comparisonText =
+        "คะแนนก่อนเรียน: " + pretestScore + " / 10 คะแนน (" +
+        pretestPercent.toFixed(0) + "%)<br>" +
+        "คะแนนหลังเรียน: " + score + " / 10 คะแนน (" +
+        posttestPercent.toFixed(0) + "%)<br>";
+
+    if (difference > 0) {
+        comparisonText +=
+            "คะแนนหลังเรียนเพิ่มขึ้น " + difference.toFixed(0) + "%";
+    } else if (difference < 0) {
+        comparisonText +=
+            "คะแนนหลังเรียนลดลง " + Math.abs(difference).toFixed(0) + "%";
+    } else {
+        comparisonText += "คะแนนก่อนเรียนและหลังเรียนเท่ากัน";
+    }
+
+    document.getElementById("comparison").innerHTML = comparisonText;
+
+    document.getElementById("quizForm").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 });
 </script>
 
