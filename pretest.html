@@ -2,132 +2,192 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>แบบทดสอบก่อนเรียน | รู้ทันข่าวปลอม</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบก่อนเรียน | รู้ทันข่าวปลอม</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .test-container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(21, 43, 91, 0.08);
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f4f7fc;
+            border-radius: 12px;
+        }
+
+        .question p {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .question label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .submit-btn, .start-btn {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #2457d6;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover, .start-btn:hover {
+            background: #183b70;
+        }
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #eaf2ff;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        #result h2 {
+            color: #183b70;
+        }
+
+        #score {
+            font-size: 22px;
+            margin: 15px 0 25px;
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
-<div class="container nav-wrap">
-<a class="brand" href="index.html">
-<span class="brand-mark">✓</span>
-<span>รู้ทันข่าวปลอม</span>
-</a>
-</div>
+    <div class="container">
+        <nav>
+            <a href="index.html">รู้ทันข่าวปลอม</a>
+        </nav>
+    </div>
 </header>
 
-<main>
-<div class="container">
+<main class="container">
+    <div class="test-container">
 
-<div class="page-heading">
-<span class="eyebrow">PRE-TEST</span>
-<h1>แบบทดสอบก่อนเรียน</h1>
-<p>ทดสอบความรู้เบื้องต้นเกี่ยวกับการรู้เท่าทันข่าวปลอม จำนวน 5 ข้อ</p>
-</div>
+        <h1>แบบทดสอบก่อนเรียน</h1>
+        <p>ทดสอบความรู้เบื้องต้นเกี่ยวกับการรู้เท่าทันข่าวปลอม จำนวน 5 ข้อ</p>
 
-<form id="pretestForm">
+        <form id="pretestForm">
 
-<div class="quiz-question">
-<h3>ข้อ 1. เมื่อได้รับข่าวจากสื่อออนไลน์ ควรทำอย่างไร?</h3>
-<label class="option"><input type="radio" name="q1" value="a"> รีบแชร์ทันที</label>
-<label class="option"><input type="radio" name="q1" value="b"> ตรวจสอบแหล่งที่มา</label>
-<label class="option"><input type="radio" name="q1" value="c"> เชื่อทันที</label>
-</div>
+            <div class="question">
+                <p>1. เมื่อพบข่าวที่น่าสนใจบนสื่อสังคมออนไลน์ ควรทำอย่างไรเป็นอันดับแรก?</p>
+                <label><input type="radio" name="q1" value="a"> แชร์ให้เพื่อนทันที</label>
+                <label><input type="radio" name="q1" value="b"> ตรวจสอบแหล่งที่มาของข่าว</label>
+                <label><input type="radio" name="q1" value="c"> เชื่อทันทีเพราะมีคนแชร์จำนวนมาก</label>
+            </div>
 
-<div class="quiz-question">
-<h3>ข้อ 2. ข้อใดเป็นลักษณะของข่าวปลอม?</h3>
-<label class="option"><input type="radio" name="q2" value="a"> มีแหล่งอ้างอิงชัดเจน</label>
-<label class="option"><input type="radio" name="q2" value="b"> มีข้อมูลตรวจสอบได้</label>
-<label class="option"><input type="radio" name="q2" value="c"> พาดหัวเกินจริงและเร่งให้แชร์</label>
-</div>
+            <div class="question">
+                <p>2. ข้อใดเป็นลักษณะของข่าวปลอม?</p>
+                <label><input type="radio" name="q2" value="a"> มีแหล่งข่าวที่ตรวจสอบได้</label>
+                <label><input type="radio" name="q2" value="b"> มีข้อมูลจากหน่วยงานที่น่าเชื่อถือ</label>
+                <label><input type="radio" name="q2" value="c"> พาดหัวเกินจริงและไม่มีหลักฐานยืนยัน</label>
+            </div>
 
-<div class="quiz-question">
-<h3>ข้อ 3. หากไม่แน่ใจว่าข่าวเป็นจริงหรือไม่ ควรทำอย่างไร?</h3>
-<label class="option"><input type="radio" name="q3" value="a"> งดแชร์และตรวจสอบเพิ่มเติม</label>
-<label class="option"><input type="radio" name="q3" value="b"> แชร์ต่อทันที</label>
-<label class="option"><input type="radio" name="q3" value="c"> แต่งข้อความเพิ่มเติม</label>
-</div>
+            <div class="question">
+                <p>3. หากไม่แน่ใจว่าข่าวเป็นเรื่องจริงหรือไม่ ควรทำอย่างไร?</p>
+                <label><input type="radio" name="q3" value="a"> ค้นหาข้อมูลจากหลายแหล่งที่น่าเชื่อถือ</label>
+                <label><input type="radio" name="q3" value="b"> แชร์ต่อเพื่อให้คนอื่นช่วยตรวจสอบ</label>
+                <label><input type="radio" name="q3" value="c"> เชื่อตามความคิดเห็นของผู้อื่น</label>
+            </div>
 
-<div class="quiz-question">
-<h3>ข้อ 4. การเผยแพร่ข้อมูลเท็จอาจส่งผลอย่างไร?</h3>
-<label class="option"><input type="radio" name="q4" value="a"> ไม่มีผลกระทบ</label>
-<label class="option"><input type="radio" name="q4" value="b"> ทำให้ผู้อื่นเข้าใจผิด</label>
-<label class="option"><input type="radio" name="q4" value="c"> ทำให้ข่าวน่าเชื่อถือขึ้น</label>
-</div>
+            <div class="question">
+                <p>4. การแชร์ข่าวปลอมอาจส่งผลอย่างไร?</p>
+                <label><input type="radio" name="q4" value="a"> ทำให้ทุกคนได้รับข้อมูลที่ถูกต้อง</label>
+                <label><input type="radio" name="q4" value="b"> ทำให้ผู้อื่นเข้าใจผิดและเกิดความเสียหาย</label>
+                <label><input type="radio" name="q4" value="c"> ไม่มีผลกระทบใด ๆ</label>
+            </div>
 
-<div class="quiz-question">
-<h3>ข้อ 5. ข้อใดเป็นการใช้สื่อดิจิทัลอย่างรับผิดชอบ?</h3>
-<label class="option"><input type="radio" name="q5" value="a"> แชร์ทุกข่าวที่ได้รับ</label>
-<label class="option"><input type="radio" name="q5" value="b"> ใช้ข้อมูลผู้อื่นโดยไม่ขออนุญาต</label>
-<label class="option"><input type="radio" name="q5" value="c"> ตรวจสอบก่อนเผยแพร่</label>
-</div>
+            <div class="question">
+                <p>5. ข้อใดเป็นวิธีใช้สื่อดิจิทัลอย่างรับผิดชอบ?</p>
+                <label><input type="radio" name="q5" value="a"> แชร์ทุกข่าวที่ได้รับ</label>
+                <label><input type="radio" name="q5" value="b"> แสดงความคิดเห็นโดยไม่ตรวจสอบข้อมูล</label>
+                <label><input type="radio" name="q5" value="c"> ตรวจสอบข้อมูลก่อนเชื่อและแชร์</label>
+            </div>
 
-<button type="submit" class="btn btn-blue">ส่งคำตอบ</button>
+            <button type="submit" class="submit-btn">
+                ส่งคำตอบ
+            </button>
 
-</form>
+        </form>
 
-<div class="result" id="pretestResult"></div>
+        <div id="result">
+            <h2>ผลแบบทดสอบก่อนเรียน</h2>
+            <p id="score"></p>
 
-</div>
+            <a href="digital-law.html" class="start-btn">
+                เริ่มเรียนบทที่ 1 →
+            </a>
+        </div>
+
+    </div>
 </main>
 
 <script>
-const pretestAnswers = {
-    q1: "b",
-    q2: "c",
-    q3: "a",
-    q4: "b",
-    q5: "c"
-};
+    const form = document.getElementById("pretestForm");
+    const result = document.getElementById("result");
+    const scoreText = document.getElementById("score");
 
-document.getElementById("pretestForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c"
+    };
 
-    let score = 0;
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-    for (let question in pretestAnswers) {
-        const selected = document.querySelector(
-            'input[name="' + question + '"]:checked'
-        );
+        let score = 0;
 
-        if (!selected) {
-            alert("กรุณาตอบคำถามให้ครบทั้ง 5 ข้อค่ะ");
-            return;
+        for (let question in answers) {
+            const selected = document.querySelector(
+                'input[name="' + question + '"]:checked'
+            );
+
+            if (selected && selected.value === answers[question]) {
+                score++;
+            }
         }
 
-        if (selected.value === pretestAnswers[question]) {
-            score++;
-        }
-    }
+        // บันทึกคะแนนก่อนเรียน
+        localStorage.setItem("pretestScore", score);
 
-    localStorage.setItem("pretestScore", score);
-
-    const result = document.getElementById("pretestResult");
-
-    if (score >= 3) {
+        // อนุญาตให้เข้าสู่บทเรียน
         localStorage.setItem("pretestPassed", "true");
 
-        result.innerHTML = `
-            <h2>ยินดีด้วย! คุณผ่านแบบทดสอบก่อนเรียน</h2>
-            <p>คะแนนของคุณ ${score} / 5 คะแนน</p>
-            <a class="btn btn-blue" href="digital-law.html">เริ่มเรียนบทที่ 1 →</a>
-        `;
-    } else {
-        localStorage.removeItem("pretestPassed");
+        // แสดงคะแนนโดยไม่แสดงข้อความผ่านหรือไม่ผ่าน
+        scoreText.textContent = "คะแนนของคุณ " + score + " / 5 คะแนน";
 
-        result.innerHTML = `
-            <h2>คุณยังไม่ผ่านแบบทดสอบ</h2>
-            <p>คะแนนของคุณ ${score} / 5 คะแนน</p>
-            <p>ต้องได้อย่างน้อย 3 คะแนนจึงจะผ่าน</p>
-            <button type="button" class="btn btn-blue" onclick="location.reload()">ทำแบบทดสอบอีกครั้ง</button>
-        `;
-    }
+        form.style.display = "none";
+        result.style.display = "block";
 
-    result.classList.add("show");
-    result.scrollIntoView({behavior: "smooth"});
-});
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
 </script>
 
 </body>
