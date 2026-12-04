@@ -4,13 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="แบบทดสอบหลังเรียนเรื่องการรู้เท่าทันข่าวปลอม">
     <title>แบบทดสอบหลังเรียน | รู้ทันข่าวปลอม</title>
     <link rel="stylesheet" href="style.css">
 
     <script>
-        // ตรวจสอบว่าทำแบบทดสอบก่อนเรียนแล้วหรือยัง
-        if (localStorage.getItem("pretestPassed") !== "true") {
+        // ต้องทำแบบทดสอบก่อนเรียนก่อน จึงจะเข้าหน้านี้ได้
+        if (localStorage.getItem("pretestCompleted") !== "true") {
             window.location.replace("pretest.html");
         }
     </script>
@@ -22,12 +21,7 @@
             padding: 30px;
             background: #fff;
             border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(21, 43, 91, 0.08);
-        }
-
-        .test-container h1 {
-            color: #183b70;
-            margin-bottom: 10px;
+            box-shadow: 0 8px 25px rgba(21,43,91,.08);
         }
 
         .question {
@@ -52,7 +46,7 @@
             margin-right: 8px;
         }
 
-        .submit-btn, .reset-btn {
+        .submit-btn, .home-btn {
             display: inline-block;
             padding: 13px 25px;
             background: #2457d6;
@@ -62,10 +56,10 @@
             font-size: 16px;
             text-decoration: none;
             cursor: pointer;
-            margin: 5px;
+            margin-top: 10px;
         }
 
-        .submit-btn:hover, .reset-btn:hover {
+        .submit-btn:hover, .home-btn:hover {
             background: #183b70;
         }
 
@@ -85,8 +79,8 @@
         }
 
         #comparison {
+            line-height: 2;
             margin: 20px 0;
-            line-height: 1.8;
         }
 
         @media (max-width: 600px) {
@@ -111,9 +105,10 @@
 
 <main class="container">
     <section class="test-container">
+
         <h1>แบบทดสอบหลังเรียน</h1>
         <p>ทดสอบความรู้หลังจากเรียนเนื้อหาเรื่องการรู้เท่าทันข่าวปลอม จำนวน 10 ข้อ</p>
-        <p>กรุณาเลือกคำตอบที่ถูกต้องที่สุด โดยข้อ 7 สามารถเลือกได้มากกว่า 1 ข้อ</p>
+        <p>กรุณาตอบคำถามให้ครบทุกข้อ โดยข้อ 7 สามารถเลือกได้มากกว่า 1 ข้อ</p>
 
         <form id="quizForm">
             <div id="questions"></div>
@@ -124,14 +119,15 @@
         </form>
 
         <div id="result">
-            <h2>ผลแบบทดสอบหลังเรียน</h2>
+            <h2>ทำแบบทดสอบเรียบร้อยแล้ว</h2>
             <p id="score"></p>
             <div id="comparison"></div>
 
-            <a href="index.html" class="reset-btn">
+            <a href="index.html" class="home-btn">
                 กลับสู่หน้าแรก
             </a>
         </div>
+
     </section>
 </main>
 
@@ -139,99 +135,53 @@
 const questions = [
     {
         text: "เมื่อพบข่าวที่มีเนื้อหาน่าตกใจบน Facebook สิ่งแรกที่ควรทำคืออะไร?",
-        options: [
-            "ก. รีบแชร์ให้คนอื่นทราบ",
-            "ข. ตรวจสอบแหล่งที่มาของข่าว",
-            "ค. เชื่อเพราะมีคนแชร์จำนวนมาก",
-            "ง. อ่านเฉพาะพาดหัวข่าว"
-        ],
+        options: ["ก. รีบแชร์ให้คนอื่นทราบ", "ข. ตรวจสอบแหล่งที่มาของข่าว", "ค. เชื่อเพราะมีคนแชร์จำนวนมาก", "ง. อ่านเฉพาะพาดหัวข่าว"],
         answer: "ข"
     },
     {
         text: "ข้อใดเป็นลักษณะที่อาจบ่งบอกว่าข่าวนั้นเป็นข่าวปลอม?",
-        options: [
-            "ก. มีแหล่งอ้างอิงชัดเจน",
-            "ข. มีข้อมูลจากหน่วยงานที่เกี่ยวข้อง",
-            "ค. พาดหัวเกินจริงและไม่มีแหล่งที่มา",
-            "ง. มีวันที่เผยแพร่และผู้เขียน"
-        ],
+        options: ["ก. มีแหล่งอ้างอิงชัดเจน", "ข. มีข้อมูลจากหน่วยงานที่เกี่ยวข้อง", "ค. พาดหัวเกินจริงและไม่มีแหล่งที่มา", "ง. มีวันที่เผยแพร่และผู้เขียน"],
         answer: "ค"
     },
     {
         text: "หากต้องการตรวจสอบว่าภาพที่ปรากฏในข่าวเป็นภาพเก่าหรือไม่ ควรทำอย่างไร?",
-        options: [
-            "ก. ค้นหาภาพย้อนกลับ (Reverse Image Search)",
-            "ข. ดูจำนวนยอดไลก์ของภาพ",
-            "ค. เชื่อคำบรรยายใต้ภาพ",
-            "ง. แชร์ภาพให้เพื่อนช่วยดู"
-        ],
+        options: ["ก. ค้นหาภาพย้อนกลับ (Reverse Image Search)", "ข. ดูจำนวนยอดไลก์ของภาพ", "ค. เชื่อคำบรรยายใต้ภาพ", "ง. แชร์ภาพให้เพื่อนช่วยดู"],
         answer: "ก"
     },
     {
         text: "ข้อใดเป็นวิธีตรวจสอบความน่าเชื่อถือของเว็บไซต์ข่าว?",
-        options: [
-            "ก. ดูว่าเว็บไซต์มีสีสันสวยงามหรือไม่",
-            "ข. ดูจำนวนโฆษณาบนเว็บไซต์",
-            "ค. ตรวจสอบผู้เขียนและแหล่งอ้างอิง",
-            "ง. ดูว่ามีคนเข้าเว็บไซต์มากหรือไม่"
-        ],
+        options: ["ก. ดูว่าเว็บไซต์มีสีสันสวยงามหรือไม่", "ข. ดูจำนวนโฆษณาบนเว็บไซต์", "ค. ตรวจสอบผู้เขียนและแหล่งอ้างอิง", "ง. ดูว่ามีคนเข้าเว็บไซต์มากหรือไม่"],
         answer: "ค"
     },
     {
         text: "ข่าวที่มีคนกดแชร์เป็นจำนวนมาก ย่อมเป็นข่าวจริงเสมอ",
-        options: [
-            "ก. ถูก",
-            "ข. ผิด"
-        ],
+        options: ["ก. ถูก", "ข. ผิด"],
         answer: "ข"
     },
     {
         text: "หากพบข่าวที่ไม่แน่ใจว่าจริงหรือปลอม ควรปฏิบัติอย่างไร?",
-        options: [
-            "ก. แชร์ไปก่อนแล้วค่อยตรวจสอบ",
-            "ข. หยุดแชร์และตรวจสอบจากหลายแหล่ง",
-            "ค. เชื่อคนที่ส่งข่าวมาให้",
-            "ง. เชื่อเฉพาะข้อความที่มีรูปภาพ"
-        ],
+        options: ["ก. แชร์ไปก่อนแล้วค่อยตรวจสอบ", "ข. หยุดแชร์และตรวจสอบจากหลายแหล่ง", "ค. เชื่อคนที่ส่งข่าวมาให้", "ง. เชื่อเฉพาะข้อความที่มีรูปภาพ"],
         answer: "ข"
     },
     {
         text: "ข้อใดเป็นวิธีที่ช่วยตรวจสอบข่าวก่อนนำไปแชร์? (เลือกได้มากกว่า 1 ข้อ)",
-        options: [
-            "ก. ตรวจสอบวันที่เผยแพร่ข่าว",
-            "ข. เปรียบเทียบข้อมูลจากหลายแหล่งข่าว",
-            "ค. เชื่อข่าวที่มีพาดหัวน่าตื่นเต้น",
-            "ง. ตรวจสอบแหล่งที่มาและหลักฐาน"
-        ],
+        options: ["ก. ตรวจสอบวันที่เผยแพร่ข่าว", "ข. เปรียบเทียบข้อมูลจากหลายแหล่งข่าว", "ค. เชื่อข่าวที่มีพาดหัวน่าตื่นเต้น", "ง. ตรวจสอบแหล่งที่มาและหลักฐาน"],
         answer: ["ก", "ข", "ง"],
         multiple: true
     },
     {
         text: "การนำภาพเก่ามาประกอบข่าวเหตุการณ์ใหม่โดยไม่บอกบริบทเดิม อาจทำให้ผู้อ่านเข้าใจผิดได้",
-        options: [
-            "ก. ถูก",
-            "ข. ผิด"
-        ],
+        options: ["ก. ถูก", "ข. ผิด"],
         answer: "ก"
     },
     {
         text: "หากต้องการตรวจสอบข่าวเกี่ยวกับประกาศจากหน่วยงานราชการ ควรตรวจสอบจากที่ใดเป็นอันดับแรก?",
-        options: [
-            "ก. โพสต์ที่มีคนแชร์ต่อจำนวนมาก",
-            "ข. ความคิดเห็นของผู้ใช้งานทั่วไป",
-            "ค. เว็บไซต์หรือช่องทางทางการของหน่วยงาน",
-            "ง. ข้อความที่ส่งต่อในกลุ่มแชต"
-        ],
+        options: ["ก. โพสต์ที่มีคนแชร์ต่อจำนวนมาก", "ข. ความคิดเห็นของผู้ใช้งานทั่วไป", "ค. เว็บไซต์หรือช่องทางทางการของหน่วยงาน", "ง. ข้อความที่ส่งต่อในกลุ่มแชต"],
         answer: "ค"
     },
     {
         text: "การรู้เท่าทันข่าวปลอมมีประโยชน์อย่างไรต่อการใช้สื่อดิจิทัล?",
-        options: [
-            "ก. ทำให้สามารถแชร์ข่าวได้รวดเร็วยิ่งขึ้น",
-            "ข. ช่วยให้แยกแยะข้อมูลจริงและข้อมูลเท็จได้",
-            "ค. ทำให้เชื่อข้อมูลบนอินเทอร์เน็ตได้ทั้งหมด",
-            "ง. ทำให้ไม่ต้องตรวจสอบข่าวอีกต่อไป"
-        ],
+        options: ["ก. ทำให้สามารถแชร์ข่าวได้รวดเร็วยิ่งขึ้น", "ข. ช่วยให้แยกแยะข้อมูลจริงและข้อมูลเท็จได้", "ค. ทำให้เชื่อข้อมูลบนอินเทอร์เน็ตได้ทั้งหมด", "ง. ทำให้ไม่ต้องตรวจสอบข่าวอีกต่อไป"],
         answer: "ข"
     }
 ];
@@ -239,13 +189,13 @@ const questions = [
 const questionsContainer = document.getElementById("questions");
 
 questions.forEach((question, index) => {
-    const questionDiv = document.createElement("div");
-    questionDiv.className = "question";
+    const div = document.createElement("div");
+    div.className = "question";
 
     let html = `<p>${index + 1}. ${question.text}</p>`;
 
-    question.options.forEach((option, optionIndex) => {
-        const letter = ["ก", "ข", "ค", "ง"][optionIndex];
+    question.options.forEach((option, i) => {
+        const letter = ["ก", "ข", "ค", "ง"][i];
         const type = question.multiple ? "checkbox" : "radio";
 
         html += `
@@ -256,8 +206,8 @@ questions.forEach((question, index) => {
         `;
     });
 
-    questionDiv.innerHTML = html;
-    questionsContainer.appendChild(questionDiv);
+    div.innerHTML = html;
+    questionsContainer.appendChild(div);
 });
 
 document.getElementById("quizForm").addEventListener("submit", function(event) {
@@ -267,29 +217,28 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
     let unanswered = [];
 
     questions.forEach((question, index) => {
-        const name = "q" + (index + 1);
         const selected = document.querySelectorAll(
-            'input[name="' + name + '"]:checked'
+            `input[name="q${index + 1}"]:checked`
         );
 
         if (selected.length === 0) {
             unanswered.push(index + 1);
+            return;
         }
 
         if (question.multiple) {
-            const selectedAnswers = Array.from(selected)
-                .map(input => input.value)
-                .sort();
+            const userAnswers = Array.from(selected)
+                .map(input => input.value).sort();
 
             const correctAnswers = [...question.answer].sort();
 
             if (
-                selectedAnswers.length === correctAnswers.length &&
-                selectedAnswers.every((value, i) => value === correctAnswers[i])
+                userAnswers.length === correctAnswers.length &&
+                userAnswers.every((value, i) => value === correctAnswers[i])
             ) {
                 score++;
             }
-        } else if (selected.length === 1 && selected[0].value === question.answer) {
+        } else if (selected[0].value === question.answer) {
             score++;
         }
     });
@@ -301,28 +250,30 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
 
     // บันทึกคะแนนหลังเรียน
     localStorage.setItem("posttestScore", score);
+    localStorage.setItem("posttestCompleted", "true");
 
-    // คำนวณคะแนนเป็นเปอร์เซ็นต์
+    // เปรียบเทียบคะแนนก่อนเรียนและหลังเรียน
     const pretestScore = Number(localStorage.getItem("pretestScore") || 0);
+
     const pretestPercent = (pretestScore / 10) * 100;
     const posttestPercent = (score / 10) * 100;
     const difference = posttestPercent - pretestPercent;
 
     document.getElementById("score").textContent =
-        "คะแนนของคุณ " + score + " / 10 คะแนน";
+        `คะแนนของคุณ ${score} / 10 คะแนน`;
 
-    let comparisonText =
-        "คะแนนก่อนเรียน: " + pretestScore + " / 10 คะแนน (" +
-        pretestPercent.toFixed(0) + "%)<br>" +
-        "คะแนนหลังเรียน: " + score + " / 10 คะแนน (" +
-        posttestPercent.toFixed(0) + "%)<br>";
+    let comparisonText = `
+        คะแนนก่อนเรียน: ${pretestScore} / 10 คะแนน (${pretestPercent}%)<br>
+        คะแนนหลังเรียน: ${score} / 10 คะแนน (${posttestPercent}%)
+        <br>
+    `;
 
     if (difference > 0) {
         comparisonText +=
-            "คะแนนหลังเรียนเพิ่มขึ้น " + difference.toFixed(0) + "%";
+            `คะแนนหลังเรียนเพิ่มขึ้น ${difference}%`;
     } else if (difference < 0) {
         comparisonText +=
-            "คะแนนหลังเรียนลดลง " + Math.abs(difference).toFixed(0) + "%";
+            `คะแนนหลังเรียนลดลง ${Math.abs(difference)}%`;
     } else {
         comparisonText += "คะแนนก่อนเรียนและหลังเรียนเท่ากัน";
     }
