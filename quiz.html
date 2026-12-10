@@ -8,74 +8,132 @@
     <link rel="stylesheet" href="style.css">
 
     <script>
-        // ต้องทำแบบทดสอบก่อนเรียนก่อน จึงจะเข้าหน้านี้ได้
         if (localStorage.getItem("pretestCompleted") !== "true") {
             window.location.replace("pretest.html");
         }
     </script>
 
     <style>
+        :root {
+            --primary: #3157C8;
+            --secondary: #20BFA9;
+            --purple: #8B78E6;
+            --background: #F3F6FF;
+            --text: #243252;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Prompt', sans-serif;
+        }
+
         .test-container {
             max-width: 850px;
-            margin: 40px auto;
-            padding: 30px;
-            background: #fff;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(49,87,200,0.12);
+            border: 1px solid #E5EAFE;
+        }
+
+        .test-header {
+            text-align: center;
+            padding: 25px 15px;
+            margin-bottom: 25px;
             border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(21,43,91,.08);
+            background: linear-gradient(135deg, #20BFA9, #3157C8);
+            color: white;
+        }
+
+        .test-header h1 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .test-header p {
+            color: #F0F2FF;
         }
 
         .question {
             margin: 22px 0;
-            padding: 20px;
-            background: #f4f7fc;
-            border-radius: 12px;
+            padding: 22px;
+            background: #F7F8FF;
+            border: 1px solid #E5EAFE;
+            border-left: 5px solid var(--purple);
+            border-radius: 14px;
+            transition: 0.2s;
+        }
+
+        .question:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 5px 16px rgba(32,191,169,0.12);
         }
 
         .question p {
-            font-weight: bold;
-            margin-bottom: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #263B70;
+            line-height: 1.7;
         }
 
         .question label {
             display: block;
-            margin: 10px 0;
+            margin: 11px 0;
+            padding: 10px 13px;
+            border-radius: 9px;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .question label:hover {
+            background: #E8F8F5;
         }
 
         .question input {
+            accent-color: var(--primary);
             margin-right: 8px;
         }
 
         .submit-btn, .home-btn {
             display: inline-block;
-            padding: 13px 25px;
-            background: #2457d6;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #3157C8, #20BFA9);
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
             text-decoration: none;
             cursor: pointer;
-            margin-top: 10px;
+            transition: 0.25s;
         }
 
         .submit-btn:hover, .home-btn:hover {
-            background: #183b70;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(49,87,200,0.25);
         }
 
         #result {
             display: none;
-            margin-top: 25px;
-            padding: 25px;
-            background: #eaf2ff;
-            border-radius: 12px;
+            margin-top: 28px;
+            padding: 30px;
+            background: linear-gradient(135deg, #E8F8F5, #F0EDFF);
+            border: 1px solid #D8EDEB;
+            border-radius: 18px;
             text-align: center;
         }
 
+        #result h2 {
+            color: #3157C8;
+        }
+
         #score {
-            font-size: 22px;
+            font-size: 23px;
             font-weight: bold;
-            margin: 15px 0;
+            color: #20A994;
+            margin: 20px 0;
         }
 
         #comparison {
@@ -87,6 +145,19 @@
             .test-container {
                 margin: 20px 10px;
                 padding: 18px;
+            }
+
+            .test-header {
+                padding: 20px 10px;
+            }
+
+            .question {
+                padding: 16px;
+            }
+
+            .submit-btn, .home-btn {
+                width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -106,15 +177,19 @@
 <main class="container">
     <section class="test-container">
 
-        <h1>แบบทดสอบหลังเรียน</h1>
-        <p>ทดสอบความรู้หลังจากเรียนเนื้อหาเรื่องการรู้เท่าทันข่าวปลอม จำนวน 10 ข้อ</p>
+        <div class="test-header">
+            <h1>แบบทดสอบหลังเรียน</h1>
+            <p>ลองทบทวนความรู้หลังจากเรียนเนื้อหาทั้งหมด</p>
+            <p>จำนวน 10 ข้อ | ข้อละ 1 คะแนน</p>
+        </div>
+
         <p>กรุณาตอบคำถามให้ครบทุกข้อ โดยข้อ 7 สามารถเลือกได้มากกว่า 1 ข้อ</p>
 
         <form id="quizForm">
             <div id="questions"></div>
 
             <button type="submit" class="submit-btn">
-                ส่งคำตอบ
+                ส่งคำตอบ →
             </button>
         </form>
 
@@ -229,7 +304,6 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
         if (question.multiple) {
             const userAnswers = Array.from(selected)
                 .map(input => input.value).sort();
-
             const correctAnswers = [...question.answer].sort();
 
             if (
@@ -248,13 +322,10 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
         return;
     }
 
-    // บันทึกคะแนนหลังเรียน
     localStorage.setItem("posttestScore", score);
     localStorage.setItem("posttestCompleted", "true");
 
-    // เปรียบเทียบคะแนนก่อนเรียนและหลังเรียน
     const pretestScore = Number(localStorage.getItem("pretestScore") || 0);
-
     const pretestPercent = (pretestScore / 10) * 100;
     const posttestPercent = (score / 10) * 100;
     const difference = posttestPercent - pretestPercent;
@@ -269,11 +340,9 @@ document.getElementById("quizForm").addEventListener("submit", function(event) {
     `;
 
     if (difference > 0) {
-        comparisonText +=
-            `คะแนนหลังเรียนเพิ่มขึ้น ${difference}%`;
+        comparisonText += `คะแนนหลังเรียนเพิ่มขึ้น ${difference}%`;
     } else if (difference < 0) {
-        comparisonText +=
-            `คะแนนหลังเรียนลดลง ${Math.abs(difference)}%`;
+        comparisonText += `คะแนนหลังเรียนลดลง ${Math.abs(difference)}%`;
     } else {
         comparisonText += "คะแนนก่อนเรียนและหลังเรียนเท่ากัน";
     }
