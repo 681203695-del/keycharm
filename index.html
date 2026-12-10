@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -7,130 +7,255 @@
 <meta name="description" content="ส่งเสริมความรู้และการรู้เท่าทันข่าวปลอมบนสื่อดิจิทัล">
 <title>หน้าแรก | รู้ทันข่าวปลอม</title>
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <header>
 <div class="container nav-wrap">
-<a class="brand" href="index.html">
-<span class="brand-mark">✓</span>
-<span>รู้ทันข่าวปลอม</span>
-</a>
-<button class="menu-toggle" aria-label="เปิดเมนู" onclick="toggleMenu()">☰</button>
-<nav id="mainNav">
-<a class="active" href="index.html">หน้าแรก</a>
-<a href="digital-law.html">กฎหมายดิจิทัล</a>
-<a href="digital-ethics.html">จริยธรรม</a>
-<a href="digital-security.html">ความปลอดภัย</a>
-<a href="case-study.html">กรณีศึกษา</a>
-<a href="quiz.html">แบบทดสอบ</a>
-<a href="references.html">อ้างอิง</a>
-</nav>
+    <a class="brand" href="index.html">
+        <span class="brand-mark">✓</span>
+        <span>รู้ทันข่าวปลอม</span>
+    </a>
+
+    <button class="menu-toggle" aria-label="เปิดเมนู" onclick="toggleMenu()">☰</button>
+
+    <nav id="mainNav">
+        <a class="active" href="index.html">หน้าแรก</a>
+        <a href="digital-law.html">กฎหมายดิจิทัล</a>
+        <a href="digital-ethics.html">จริยธรรม</a>
+        <a href="digital-security.html">ความปลอดภัย</a>
+        <a href="case-study.html">กรณีศึกษา</a>
+        <a href="quiz.html">แบบทดสอบ</a>
+        <a href="references.html">อ้างอิง</a>
+    </nav>
 </div>
 </header>
 
+<!-- HERO SECTION -->
 <section class="hero">
 <div class="container hero-grid">
-<div>
-<span class="eyebrow">● DIGITAL LITERACY • รู้เท่าทันสื่อ</span>
-<h1>หยุดคิดสักนิด<br>ก่อนเชื่อและแชร์</h1>
-<p>เรียนรู้วิธีสังเกตข่าวปลอม ตรวจสอบข้อเท็จจริง และปกป้องตนเองจากกลโกงบนโลกออนไลน์ เพื่อใช้สื่อดิจิทัลอย่างปลอดภัยและรับผิดชอบ</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px">
-<a class="btn btn-primary" href="pretest.html">ทำแบบทดสอบก่อนเรียน →</a>
-<a class="btn btn-outline" href="case-study.html">ดูกรณีศึกษา</a>
-</div>
-</div>
-<div class="hero-art">
-<div class="shield">🛡️</div>
-</div>
+
+    <div class="hero-content">
+        <span class="eyebrow">
+            <span class="pulse"></span>
+            DIGITAL LITERACY • รู้เท่าทันสื่อ
+        </span>
+
+        <h1>
+            หยุดคิดสักนิด<br>
+            <span>ก่อนเชื่อและแชร์</span>
+        </h1>
+
+        <p>
+            โลกออนไลน์เต็มไปด้วยข้อมูลมากมาย
+            มาเรียนรู้วิธีสังเกตข่าวปลอม ตรวจสอบข้อเท็จจริง
+            และปกป้องตัวเองจากกลโกงบนโลกดิจิทัล
+            เพื่อใช้อินเทอร์เน็ตอย่างปลอดภัยและมีความรับผิดชอบ
+        </p>
+
+        <div class="hero-buttons">
+            <a class="btn btn-primary" href="pretest.html">
+                เริ่มทำแบบทดสอบก่อนเรียน →
+            </a>
+
+            <a class="btn btn-outline" href="case-study.html">
+                ดูกรณีศึกษา
+            </a>
+        </div>
+
+        <div class="hero-note">
+            <span>✓</span> เรียนรู้ได้ทุกคน
+            <span>✓</span> ใช้ได้ในชีวิตประจำวัน
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+
+        <div class="shield-card">
+            <div class="shield-icon">🛡️</div>
+            <h3>STOP FAKE NEWS</h3>
+            <p>หยุด • คิด • ตรวจสอบ</p>
+        </div>
+
+        <div class="floating-card card-top">
+            <span>🔍</span>
+            <div>
+                <strong>ตรวจสอบข้อมูล</strong>
+                <small>Check before sharing</small>
+            </div>
+        </div>
+
+        <div class="floating-card card-bottom">
+            <span>✓</span>
+            <div>
+                <strong>รู้เท่าทันข่าวปลอม</strong>
+                <small>Think before you share</small>
+            </div>
+        </div>
+    </div>
+
 </div>
 </section>
 
 <main>
 <div class="container">
 
-<div class="page-heading">
-<span class="eyebrow">เรียนรู้ได้ทุกคน</span>
-<h1>รู้ทันข่าวปลอม เริ่มต้นได้ที่ตัวเรา</h1>
-<p>เว็บไซต์นี้จัดทำขึ้นเพื่อส่งเสริมความรู้สำหรับนักเรียน นักศึกษา และประชาชนทั่วไป ให้สามารถคัดกรองข้อมูลก่อนนำไปใช้หรือส่งต่อในชีวิตประจำวัน</p>
-</div>
+    <!-- INTRODUCTION -->
+    <section class="page-heading">
+        <span class="section-label">WELCOME TO OUR WEBSITE</span>
+        <h2>รู้ทันข่าวปลอม <span>เริ่มต้นได้ที่ตัวเรา</span></h2>
 
-<div class="grid">
-<article class="card">
-<div class="icon">⚖️</div>
-<h3>กฎหมายดิจิทัล</h3>
-<p>เข้าใจข้อกฎหมายที่เกี่ยวข้องกับการนำเข้าและส่งต่อข้อมูลเท็จ</p>
-<a href="digital-law.html">เรียนรู้กฎหมาย →</a>
-</article>
+        <p>
+            เว็บไซต์นี้จัดทำขึ้นเพื่อส่งเสริมความรู้สำหรับนักเรียน นักศึกษา
+            และประชาชนทั่วไป ให้สามารถคัดกรองข้อมูล ตรวจสอบข่าวสาร
+            และรู้จักป้องกันตนเองจากข่าวปลอมในชีวิตประจำวัน
+        </p>
+    </section>
 
-<article class="card">
-<div class="icon">🤝</div>
-<h3>จริยธรรมดิจิทัล</h3>
-<p>ใช้วิจารณญาณ เคารพผู้อื่น และรับผิดชอบต่อข้อมูลที่เผยแพร่</p>
-<a href="digital-ethics.html">เรียนรู้จริยธรรม →</a>
-</article>
+    <!-- LEARNING CARDS -->
+    <section class="learning-section">
 
-<article class="card">
-<div class="icon">🔐</div>
-<h3>ความปลอดภัยดิจิทัล</h3>
-<p>รู้จักลิงก์ฟิชชิง การสวมรอยบัญชี และวิธีป้องกันตนเอง</p>
-<a href="digital-security.html">เรียนรู้ความปลอดภัย →</a>
-</article>
-</div>
+        <div class="section-title">
+            <div>
+                <span class="section-label">WHAT YOU WILL LEARN</span>
+                <h2>เนื้อหาที่จะได้เรียนรู้</h2>
+            </div>
+            <p>เรียนรู้ทักษะสำคัญในการใช้สื่อดิจิทัล</p>
+        </div>
 
-<div class="section">
-<div class="section-title">
-<h2>หลักคิด 3 ขั้น ก่อนแชร์ข่าว</h2>
-<p>ใช้ได้กับทุกแพลตฟอร์ม</p>
-</div>
+        <div class="grid">
 
-<div class="grid">
-<div class="card">
-<span class="tag">01 • หยุด</span>
-<h3>อย่าเพิ่งรีบเชื่อ</h3>
-<p>ระวังพาดหัวที่เร้าอารมณ์ เร่งให้โอนเงิน หรือกระตุ้นให้ส่งต่อทันที</p>
-</div>
+            <article class="card law-card">
+                <div class="icon">⚖️</div>
+                <span class="card-number">01 / LAW</span>
+                <h3>กฎหมายดิจิทัล</h3>
+                <p>
+                    ทำความเข้าใจกฎหมายที่เกี่ยวข้องกับการเผยแพร่
+                    การนำเข้า และการส่งต่อข้อมูลเท็จบนโลกออนไลน์
+                </p>
+                <a href="digital-law.html">เรียนรู้เพิ่มเติม <span>→</span></a>
+            </article>
 
-<div class="card">
-<span class="tag">02 • คิด</span>
-<h3>ตั้งคำถามกับข้อมูล</h3>
-<p>ใครเป็นผู้เผยแพร่ มีหลักฐานหรือไม่ วันที่และบริบทตรงกับเหตุการณ์หรือเปล่า</p>
-</div>
+            <article class="card ethics-card">
+                <div class="icon">🤝</div>
+                <span class="card-number">02 / ETHICS</span>
+                <h3>จริยธรรมดิจิทัล</h3>
+                <p>
+                    เรียนรู้การใช้วิจารณญาณ เคารพสิทธิผู้อื่น
+                    และรับผิดชอบต่อข้อมูลที่เผยแพร่
+                </p>
+                <a href="digital-ethics.html">เรียนรู้เพิ่มเติม <span>→</span></a>
+            </article>
 
-<div class="card">
-<span class="tag">03 • ตรวจสอบ</span>
-<h3>เทียบหลายแหล่ง</h3>
-<p>ค้นหาข้อมูลจากหน่วยงานต้นเรื่องและสำนักข่าวที่น่าเชื่อถือก่อนตัดสินใจ</p>
-</div>
-</div>
-</div>
+            <article class="card security-card">
+                <div class="icon">🔐</div>
+                <span class="card-number">03 / SECURITY</span>
+                <h3>ความปลอดภัยดิจิทัล</h3>
+                <p>
+                    รู้จักลิงก์หลอกลวง การสวมรอยบัญชี
+                    และวิธีป้องกันข้อมูลส่วนตัว
+                </p>
+                <a href="digital-security.html">เรียนรู้เพิ่มเติม <span>→</span></a>
+            </article>
 
-<div class="callout">
-<strong>จำไว้:</strong> การแชร์ต่อไม่ใช่เรื่องเล็ก หากข้อมูลผิดอาจสร้างความเสียหายแก่บุคคลและสังคมได้ หากยังไม่แน่ใจ ควรงดแชร์ไว้ก่อน
-</div>
+        </div>
+    </section>
 
-<div class="section" style="text-align:center">
-<h2>พร้อมทดสอบความเข้าใจหรือยัง?</h2>
-<p style="color:var(--muted)">ทำแบบทดสอบก่อนเรียนก่อนเข้าสู่บทเรียน</p>
-<a class="btn btn-blue" href="pretest.html">ทำแบบทดสอบก่อนเรียน →</a>
-</div>
+    <!-- 3 STEPS -->
+    <section class="section steps-section">
+
+        <div class="section-title">
+            <div>
+                <span class="section-label">THINK BEFORE YOU SHARE</span>
+                <h2>หลักคิด 3 ขั้น ก่อนแชร์ข่าว</h2>
+            </div>
+            <p>ง่าย ๆ แต่ช่วยลดการกระจายข่าวปลอมได้</p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="step-icon">✋</div>
+                <span class="step-number">STEP 01</span>
+                <h3>หยุด</h3>
+                <p>
+                    อย่าเพิ่งรีบเชื่อข่าวที่เห็น
+                    โดยเฉพาะพาดหัวที่เร้าอารมณ์
+                    หรือเร่งให้ส่งต่อทันที
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">💭</div>
+                <span class="step-number">STEP 02</span>
+                <h3>คิด</h3>
+                <p>
+                    ตั้งคำถามกับข้อมูลว่า
+                    ใครเป็นผู้เผยแพร่ มีหลักฐานหรือไม่
+                    และข้อมูลมีความน่าเชื่อถือแค่ไหน
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">🔎</div>
+                <span class="step-number">STEP 03</span>
+                <h3>ตรวจสอบ</h3>
+                <p>
+                    เปรียบเทียบข้อมูลจากหลายแหล่ง
+                    และตรวจสอบกับหน่วยงานต้นเรื่อง
+                    ก่อนตัดสินใจแชร์
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WARNING -->
+    <section class="warning-box">
+        <div class="warning-icon">💡</div>
+        <div>
+            <h3>อย่าให้ข่าวปลอมหลอกเราได้!</h3>
+            <p>
+                การแชร์ข่าวที่ไม่เป็นความจริงอาจสร้างความเสียหาย
+                ให้กับผู้อื่นและสังคมได้ หากยังไม่แน่ใจ ควรตรวจสอบก่อนแชร์เสมอ
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="final-cta">
+        <span class="section-label">READY TO TEST YOUR KNOWLEDGE?</span>
+        <h2>พร้อมเป็นคนรู้ทันข่าวปลอมหรือยัง?</h2>
+        <p>เริ่มต้นจากการทดสอบความรู้ก่อนเรียน แล้วไปเรียนรู้พร้อมกัน</p>
+        <a class="btn btn-primary" href="pretest.html">
+            เริ่มทำแบบทดสอบก่อนเรียน →
+        </a>
+    </section>
 
 </div>
 </main>
 
 <footer>
 <div class="container foot">
-<div>
-<strong>รู้ทันข่าวปลอม | Fake News Awareness</strong>
-<p>หยุดคิด ตรวจสอบ ก่อนเชื่อและแชร์</p>
-</div>
-<div>
-<p>สื่อเพื่อการเรียนรู้ด้านกฎหมาย จริยธรรม และความปลอดภัยดิจิทัล</p>
-<p>© 2026 โครงการรู้ทันข่าวปลอม</p>
-</div>
+    <div>
+        <strong>✓ รู้ทันข่าวปลอม | Fake News Awareness</strong>
+        <p>หยุดคิด ตรวจสอบ ก่อนเชื่อและแชร์</p>
+    </div>
+
+    <div>
+        <p>สื่อเพื่อการเรียนรู้ด้านกฎหมาย จริยธรรม และความปลอดภัยดิจิทัล</p>
+        <p>© 2026 โครงการรู้ทันข่าวปลอม</p>
+    </div>
 </div>
 </footer>
 
 <script src="script.js"></script>
 </body>
 </html>
+```
